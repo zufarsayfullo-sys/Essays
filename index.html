@@ -1,0 +1,95 @@
+<div class="slide" id="slide5">
+    <h1>Essay Structure & Linking</h1>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse: collapse;">
+        <tr style="background: var(--primary); color: white;">
+            <th>Section</th>
+            <th>Useful Phrases</th>
+        </tr>
+        <tr>
+            <td>Introduction</td>
+            <td>"It is widely believed that...", "Nowadays, teamwork plays a vital role..."</td>
+        </tr>
+        <tr>
+            <td>Body Paragraphs</td>
+            <td>"Firstly / Secondly...", "In addition...", "Furthermore...", "For example..."</td>
+        </tr>
+        <tr>
+            <td>Conclusion</td>
+            <td>"To sum up...", "In conclusion...", "Overall, it is clear that..."</td>
+        </tr>
+    </table>
+</div>
+
+<div class="slide" id="slide6">
+    <h1>Model Essay</h1>
+    <div class="essay-box">
+        <p><strong>Teamwork: The Key to Success</strong></p>
+        <p>In the modern world, teamwork is considered an essential skill for success in both school and the workplace. While some prefer working alone, the benefits of collaboration are far greater.</p>
+        <p>Firstly, teamwork allows for a variety of ideas. When people work together, they can brainstorm and find creative solutions that one person might not see. Secondly, it improves efficiency. By dividing tasks, a team can complete a project much faster than an individual.</p>
+        <p>To improve teamwork, I recommend practicing active listening. It is important to respect others' opinions even if you disagree. In conclusion, although teamwork can be challenging, it is the most effective way to reach big goals.</p>
+    </div>
+</div>
+
+<div class="slide" id="slide7">
+    <h1>Your Turn to Write</h1>
+    <div style="display: flex; gap: 20px;">
+        <div style="flex: 1;">
+            <p><strong>Topic:</strong> Explain why teamwork is important and suggest how to improve it.</p>
+            <textarea id="essayInput" style="width: 100%; height: 200px;" oninput="countWords()" placeholder="Start writing here..."></textarea>
+            <p>Word Count: <span id="wordCount">0</span></p>
+            <button onclick="sendToDoc()">SEND TO GOOGLE DOC</button>
+        </div>
+        <div>
+            <div class="qr-placeholder">QR CODE<br>Scan to Open<br>Doc</div>
+            <p style="font-size: 10px;">Link: https://docs.google.com/...</p>
+        </div>
+    </div>
+</div>
+
+<div class="btn-nav">
+    <button onclick="prevSlide()">Previous</button>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 7;
+
+    function showSlide(n) {
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.getElementById('slide' + n).classList.add('active');
+    }
+
+    function nextSlide() {
+        if(currentSlide < totalSlides) { currentSlide++; showSlide(currentSlide); }
+    }
+
+    function prevSlide() {
+        if(currentSlide > 1) { currentSlide--; showSlide(currentSlide); }
+    }
+
+    function reveal(listId) {
+        const list = document.getElementById(listId);
+        const items = list.getElementsByTagName('li');
+        for(let item of items) {
+            if(item.style.display !== 'block') {
+                item.style.display = 'block';
+                break;
+            }
+        }
+    }
+
+    function countWords() {
+        const text = document.getElementById('essayInput').value;
+        const words = text.trim().split(/\s+/).filter(item => item).length;
+        document.getElementById('wordCount').innerText = words;
+    }
+
+    function sendToDoc() {
+        alert("Redirecting to Google Doc. Please paste your essay there!");
+        window.open("https://docs.google.com/document/d/1yzWOMjlZgtl9wCQQ3hXzh2uyzKe0bZBw1Bt_AT94-qc/edit?tab=t.0", "_blank");
+    }
+</script>
+
+</body>
+</html>
